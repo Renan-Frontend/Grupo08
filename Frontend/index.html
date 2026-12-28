@@ -28,6 +28,25 @@
     <link rel="icon" type="image/svg+xml" href="%BASE_URL%favicon.svg" />
     <title>BPCOMPANY</title>
     <script>
+      // Restore the original SPA path after the GitHub Pages 404 fallback.
+      (function (locationRef) {
+        if (locationRef.search[1] === "/") {
+          var decoded = locationRef.search
+            .slice(1)
+            .split("&")
+            .map(function (part) {
+              return part.replace(/~and~/g, "&");
+            })
+            .join("?");
+          window.history.replaceState(
+            null,
+            "",
+            locationRef.pathname.slice(0, -1) + decoded + locationRef.hash,
+          );
+        }
+      })(window.location);
+    </script>
+    <script>
       (function () {
         var isGithubPagesHost =
           window.location.hostname === 'renan-frontend.github.io';
