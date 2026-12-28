@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <title>BP Company</title>
+    <script>
+      // SPA fallback for GitHub Pages project sites (/Grupo08/...).
+      // Stores the original path and sends the browser to the app shell.
+      (function () {
+        var segmentCount = 1;
+        var locationRef = window.location;
+        locationRef.replace(
+          locationRef.protocol +
+            "//" +
+            locationRef.hostname +
+            (locationRef.port ? ":" + locationRef.port : "") +
+            locationRef.pathname
+              .split("/")
+              .slice(0, 1 + segmentCount)
+              .join("/") +
+            "/?/" +
+            locationRef.pathname
+              .slice(1)
+              .split("/")
+              .slice(segmentCount)
+              .join("/")
+              .replace(/&/g, "~and~") +
+            (locationRef.search
+              ? "&" + locationRef.search.slice(1).replace(/&/g, "~and~")
+              : "") +
+            locationRef.hash,
+        );
+      })();
+    </script>
+  </head>
+  <body></body>
+</html>
